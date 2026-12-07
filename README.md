@@ -45,7 +45,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Tic Tac Toe on Frontend Mentor](https://www.frontendmentor.io/solutions/tic-tac-toe-minimax-cpu-saved-game-react-typescript-sass-YP9T-t60X1)
 - Repository URL: [github.com/Avi-E-Koenig/tic-tac-toe](https://github.com/Avi-E-Koenig/tic-tac-toe)
 - Live Site URL: [avi-e-koenig.github.io/tic-tac-toe](https://avi-e-koenig.github.io/tic-tac-toe/)
 
@@ -58,7 +58,7 @@ Colours, type, spacing, corner radii and the "raised" bottom edges come from the
 - React 19 and TypeScript (strict), bundled with Vite
 - Sass modules: design tokens, text presets and a `raised` mixin for the darker bottom edge
 - Native `<dialog>` with `showModal()` for the result and restart dialogs
-- Vitest for the game logic (40 tests), run in the deploy workflow before every build
+- Vitest for the game logic (41 tests), run in the deploy workflow before every build
 - Outfit, self-hosted from `@fontsource/outfit` (weights 500 and 700)
 - GitHub Actions to test, type-check, build and deploy to GitHub Pages
 
@@ -87,7 +87,8 @@ TypeScript is configured in [`tsconfig.json`](./tsconfig.json) at the repository
 - **The whole game is saved**: screen, marks, mode, board, round, scores and an open restart dialog. A saved game is checked field by field on load, so a corrupt or old save falls back to the defaults instead of breaking the page.
 - **The result dialog can't be dismissed with Esc**, because the game can't go on without a choice; focus starts on Next round. Esc on the restart dialog means "No, cancel", and focus starts on Cancel, the safe answer.
 - **Added: a focus ring** (light outline with a gap) on every control, and the outline preview of the current mark on keyboard focus as well as on hover.
-- **Added: a hidden "Tic Tac Toe" `<h1>`** and a status line that announces moves, e.g. "CPU placed X at row 2, column 2. Your turn."
+- **Added: a hidden "Tic Tac Toe" `<h1>`** and a status line that announces moves, e.g. "CPU placed X at row 2, column 2. Your turn.", and the new score when a round ends.
+- **Focus follows the screen.** Start moves focus to the first board cell and Quit to the selected mark in the menu, since both remove the button you pressed. Loading or resuming a game leaves focus alone.
 
 ### Accessibility trade-offs
 
@@ -121,6 +122,7 @@ it('next round clears the board, keeps scores, and hands the first turn to O', (
 ### Accessibility checks
 
 - Keyboard and mouse, scripted, in Chromium, Firefox and WebKit: picking a mark with the arrow keys, playing with Enter and Space, the result dialog (focus, Esc, Next round, Quit), the restart dialog (Esc returns focus to the restart button), a full game against the CPU, and resuming after a reload.
+- Focus after every screen change and dialog, in all three engines.
 - axe-core (WCAG 2.2 A/AA and best practices) on the menu, the game, a finished round and the restart dialog: no violations.
 - A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text, on the menu and the game: no overflow.
 
