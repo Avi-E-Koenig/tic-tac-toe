@@ -71,3 +71,26 @@ describe('ending a round', () => {
     });
   });
 });
+
+describe('restart', () => {
+  const started = reducer(initialState, { type: 'startGame', mode: 'player' });
+  const midRound = [4, 0, 8].reduce((state, index) => reducer(state, { type: 'play', index }), {
+    ...started,
+    scores: { x: 2, o: 1, ties: 3 },
+  });
+
+  it('asks before restarting, and cancel keeps the game', () => {
+    const asking = reducer(midRound, { type: 'askRestart' });
+    expect(asking.confirmingRestart).toBe(true);
+    const cancelled = reducer(asking, { type: 'cancelRestart' });
+    expect(cancelled).toEqual(midRound);
+  });
+
+  it('clears the board but keeps the scores and the round', () => {
+    const restarted = reducer(reducer(midRound, { type: 'askRestart' }), { type: 'restart' });
+    expect(restarted.board.every((cell) => cell === null)).toBe(true);
+    expect(restarted.scores).toEqual({ x: 2, o: 1, ties: 3 });
+    expect(restarted.round).toBe(midRound.round);
+    expect(restarted.confirmingRestart).toBe(false);
+  });
+});

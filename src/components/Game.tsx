@@ -1,7 +1,9 @@
 import logo from '../../assets/logo.svg';
+import restartIcon from '../../assets/icon-restart.svg';
 import { roundResult } from '../game/rules';
 import { type GameState, turnOf } from '../game/state';
 import { Board } from './Board';
+import { RestartModal } from './RestartModal';
 import { ResultModal } from './ResultModal';
 import { Scoreboard } from './Scoreboard';
 
@@ -11,9 +13,21 @@ type Props = {
   onPlay: (index: number) => void;
   onQuit: () => void;
   onNextRound: () => void;
+  onAskRestart: () => void;
+  onCancelRestart: () => void;
+  onRestart: () => void;
 };
 
-export function Game({ state, announcement, onPlay, onQuit, onNextRound }: Props) {
+export function Game({
+  state,
+  announcement,
+  onPlay,
+  onQuit,
+  onNextRound,
+  onAskRestart,
+  onCancelRestart,
+  onRestart,
+}: Props) {
   const turn = turnOf(state);
   const result = roundResult(state.board);
 
@@ -25,6 +39,15 @@ export function Game({ state, announcement, onPlay, onQuit, onNextRound }: Props
           <span className={`turn__mark turn__mark--${turn}`} aria-hidden="true" />
           <span className="visually-hidden">{turn.toUpperCase()}</span> turn
         </p>
+        <button
+          type="button"
+          className="restart-button"
+          aria-label="Restart game"
+          aria-haspopup="dialog"
+          onClick={onAskRestart}
+        >
+          <img src={restartIcon} alt="" width="20" height="20" />
+        </button>
       </header>
 
       <Board
@@ -47,6 +70,11 @@ export function Game({ state, announcement, onPlay, onQuit, onNextRound }: Props
         player1Mark={state.player1Mark}
         onQuit={onQuit}
         onNextRound={onNextRound}
+      />
+      <RestartModal
+        open={state.confirmingRestart}
+        onCancel={onCancelRestart}
+        onRestart={onRestart}
       />
     </div>
   );

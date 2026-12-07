@@ -137,3 +137,35 @@
 .board[data-turn='o'] .cell--empty:focus-visible {
   background-image: url('../../assets/icon-o-outline.svg');
 }
+
+.restart-button {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0 4px; // keep the icon centred above the 4px edge
+  border-radius: 0.375rem;
+  @include raised(var(--slate-300), var(--slate-300-edge), 4px);
+
+  @media (min-width: $bp-tablet) {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.625rem;
+  }
+
+  img {
+    width: 0.9615rem; // 15.4px on mobile
+    height: auto;
+
+    @media (min-width: $bp-tablet) {
+      width: 1.25rem;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--slate-100);
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { useReducer, useState } from 'react';
 import { Game } from './components/Game';
 import { NewGameMenu } from './components/NewGameMenu';
-import { placeMark, roundResult } from './game/rules';
+import { firstMarkOfRound, placeMark, roundResult } from './game/rules';
 import { initialState, reducer, turnOf } from './game/state';
 
 export function App() {
@@ -38,6 +38,14 @@ export function App() {
           onNextRound={() => {
             setAnnouncement('');
             dispatch({ type: 'nextRound' });
+          }}
+          onAskRestart={() => dispatch({ type: 'askRestart' })}
+          onCancelRestart={() => dispatch({ type: 'cancelRestart' })}
+          onRestart={() => {
+            setAnnouncement(
+              `Board cleared. ${firstMarkOfRound(state.round).toUpperCase()} starts.`,
+            );
+            dispatch({ type: 'restart' });
           }}
         />
       )}

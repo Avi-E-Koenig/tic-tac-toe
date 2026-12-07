@@ -20,6 +20,8 @@ export type GameState = {
   /** 1-based; decides who opens the round (X on odd rounds). */
   round: number;
   scores: Scores;
+  /** The "Restart game?" dialog is open. */
+  confirmingRestart: boolean;
 };
 
 export type Scores = { x: number; o: number; ties: number };
@@ -29,7 +31,10 @@ export type Action =
   | { type: 'startGame'; mode: Mode }
   | { type: 'play'; index: number }
   | { type: 'nextRound' }
-  | { type: 'quit' };
+  | { type: 'quit' }
+  | { type: 'askRestart' }
+  | { type: 'cancelRestart' }
+  | { type: 'restart' };
 
 const noScores: Scores = { x: 0, o: 0, ties: 0 };
 
@@ -40,6 +45,7 @@ export const initialState: GameState = {
   board: emptyBoard(),
   round: 1,
   scores: noScores,
+  confirmingRestart: false,
 };
 
 /** Whose turn it is in the current round. */
@@ -70,6 +76,13 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, board: emptyBoard(), round: state.round + 1 };
     case 'quit':
       return { ...state, screen: 'menu' };
+    case 'askRestart':
+      return { ...state, confirmingRestart: true };
+    case 'cancelRestart':
+      return { ...state, confirmingRestart: false };
+    case 'restart':
+      // Replays the current round from an empty board; scores are kept (user decision).
+      return { ...state, board: emptyBoard(), confirmingRestart: false };
   }
 }
 
