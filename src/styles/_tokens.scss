@@ -1,0 +1,67 @@
+// Design tokens from the Figma style guide (figma/SPEC.md).
+:root {
+  --slate-900: #1a2a33;
+  --slate-850: #21313b;
+  --slate-800: #1f3641;
+  --slate-300: #a8bfc9;
+  --slate-100: #dbe8ed;
+  --teal-400: #31c3bd;
+  --teal-300: #65e9e4;
+  --amber-400: #f2b137;
+  --amber-300: #ffc860;
+
+  // Darker bottom edge of each "raised" surface (inset box-shadow in the design).
+  --slate-800-edge: #10212a;
+  --slate-300-edge: #6b8997;
+  --teal-400-edge: #118c87;
+  --amber-400-edge: #cc8b13;
+
+  --font-family: 'Outfit', sans-serif;
+}
+
+// Breakpoint where the 460px tablet/desktop layout takes over (em scales with the user's font size).
+$bp-tablet: 48em;
+
+// Text presets: size / line-height / letter-spacing as in Figma.
+@mixin preset-1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.0625em; // 2.5px at 40px
+}
+@mixin preset-2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.0625em; // 1.5px at 24px
+}
+@mixin preset-3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.0625em; // 1.25px at 20px
+}
+@mixin preset-4 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.0625em; // 1px at 16px
+}
+@mixin preset-5 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.0643em; // 0.9px at 14px
+}
+@mixin preset-6 {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.0625em; // 0.75px at 12px
+}
+
+/// Raised surface: flat colour with a darker bottom edge (`$edge` px thick).
+@mixin raised($color, $edge-color, $edge: 8px) {
+  background-color: $color;
+  box-shadow: inset 0 (-$edge) 0 $edge-color;
+}

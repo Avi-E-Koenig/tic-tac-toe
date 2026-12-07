@@ -1,7 +1,7 @@
 export function App() {
   return (
     <main>
-      <h1>Tic Tac Toe</h1>
+      <h1 className="visually-hidden">Tic Tac Toe</h1>
     </main>
   );
 }
