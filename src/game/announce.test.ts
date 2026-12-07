@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { announcement } from './announce';
+import { initialState, reducer } from './state';
+
+describe('announcement', () => {
+  it('names the opening player at the start of a round', () => {
+    const state = reducer(initialState, { type: 'startGame', mode: 'player' });
+    expect(announcement(state)).toBe('Round 1. X goes first. X’s turn.');
+  });
+
+  it('describes a move and the next turn between two players', () => {
+    let state = reducer(initialState, { type: 'startGame', mode: 'player' });
+    state = reducer(state, { type: 'play', index: 5 });
+    expect(announcement(state)).toBe('X placed at row 2, column 3. O’s turn.');
+  });
+});

@@ -22,6 +22,8 @@ export type GameState = {
   scores: Scores;
   /** The "Restart game?" dialog is open. */
   confirmingRestart: boolean;
+  /** Cell of the latest move this round, for the screen reader announcement. */
+  lastMove: number | null;
 };
 
 export type Scores = { x: number; o: number; ties: number };
@@ -46,6 +48,7 @@ export const initialState: GameState = {
   round: 1,
   scores: noScores,
   confirmingRestart: false,
+  lastMove: null,
 };
 
 /** Whose turn it is in the current round. */
@@ -65,15 +68,14 @@ export function reducer(state: GameState, action: Action): GameState {
         board: emptyBoard(),
         round: 1,
         scores: noScores,
+        lastMove: null,
       };
-    case 'play': {
+    case 'play':
       // Ignore clicks on taken cells and after the round has ended.
       if (state.board[action.index] !== null || roundResult(state.board)) return state;
-      const board = placeMark(state.board, action.index, turnOf(state));
-      return { ...state, board, scores: addResult(state.scores, board) };
-    }
+      return move(state, action.index);
     case 'nextRound':
-      return { ...state, board: emptyBoard(), round: state.round + 1 };
+      return { ...state, board: emptyBoard(), round: state.round + 1, lastMove: null };
     case 'quit':
       return { ...state, screen: 'menu' };
     case 'askRestart':
@@ -82,8 +84,13 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, confirmingRestart: false };
     case 'restart':
       // Replays the current round from an empty board; scores are kept (user decision).
-      return { ...state, board: emptyBoard(), confirmingRestart: false };
+      return { ...state, board: emptyBoard(), confirmingRestart: false, lastMove: null };
   }
+}
+
+function move(state: GameState, index: number): GameState {
+  const board = placeMark(state.board, index, turnOf(state));
+  return { ...state, board, scores: addResult(state.scores, board), lastMove: index };
 }
 
 /** Count the round once, on the move that ends it. */
