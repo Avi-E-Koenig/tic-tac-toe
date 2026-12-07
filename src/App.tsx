@@ -2,14 +2,20 @@ import { useEffect, useReducer } from 'react';
 import { Game } from './components/Game';
 import { NewGameMenu } from './components/NewGameMenu';
 import { announcement } from './game/announce';
-import { initialState, isCpuTurn, reducer } from './game/state';
+import { isCpuTurn, reducer } from './game/state';
+import { loadState, saveState } from './game/storage';
 
 /** Pause before the CPU moves, so its move is visible as a separate step. */
 const CPU_DELAY_MS = 600;
 
 export function App() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  // Lazy initialiser: read the saved game once, on first render.
+  const [state, dispatch] = useReducer(reducer, window.localStorage, loadState);
   const cpuToMove = isCpuTurn(state);
+
+  useEffect(() => {
+    saveState(window.localStorage, state);
+  }, [state]);
 
   useEffect(() => {
     if (!cpuToMove) return;
