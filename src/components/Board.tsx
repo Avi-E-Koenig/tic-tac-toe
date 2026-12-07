@@ -28,6 +28,8 @@ export function Board({ board, turn, winningLine, locked, onPlay }: Props) {
           aria-label={cellLabel(index, cell)}
           // Filled cells stay focusable so the whole board can be read; the reducer ignores them.
           aria-disabled={cell !== null || locked}
+          // Where focus lands when a new game opens (see App).
+          data-screen-focus={index === 0 || undefined}
           onClick={() => onPlay(index)}
         />
       ))}

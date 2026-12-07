@@ -27,6 +27,7 @@ export function NewGameMenu({ player1Mark, onPickMark, onStart }: Props) {
                 name="player1Mark"
                 value={mark}
                 checked={player1Mark === mark}
+                data-screen-focus={player1Mark === mark || undefined}
                 onChange={() => onPickMark(mark)}
               />
               <span className="mark-toggle__icon" aria-hidden="true" />

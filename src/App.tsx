@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer, useRef } from 'react';
 import { Game } from './components/Game';
 import { NewGameMenu } from './components/NewGameMenu';
 import { announcement } from './game/announce';
@@ -12,6 +12,8 @@ export function App() {
   // Lazy initialiser: read the saved game once, on first render.
   const [state, dispatch] = useReducer(reducer, window.localStorage, loadState);
   const cpuToMove = isCpuTurn(state);
+  const mainRef = useRef<HTMLElement>(null);
+  const shownScreen = useRef(state.screen);
 
   useEffect(() => {
     saveState(window.localStorage, state);
@@ -23,8 +25,17 @@ export function App() {
     return () => clearTimeout(timer);
   }, [cpuToMove, state.board]);
 
+  // Start and Quit swap the whole screen, removing the focused button. Move focus to the new
+  // screen's [data-screen-focus] control so keyboard and screen reader users keep their place.
+  // Skipped on first load (a resumed game shouldn't grab focus).
+  useEffect(() => {
+    if (shownScreen.current === state.screen) return;
+    shownScreen.current = state.screen;
+    mainRef.current?.querySelector<HTMLElement>('[data-screen-focus]')?.focus();
+  }, [state.screen]);
+
   return (
-    <main className="app">
+    <main className="app" ref={mainRef}>
       <h1 className="visually-hidden">Tic Tac Toe</h1>
       {state.screen === 'menu' ? (
         <NewGameMenu
