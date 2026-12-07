@@ -24,8 +24,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 6rem;
-  height: 2.5rem;
+  min-width: 96px; // px boxes around fixed-size icons; the text inside still scales
+  min-height: 40px;
+  padding-inline: 12px;
   margin: 0;
   border-radius: 0.375rem;
   @include raised(var(--slate-800), var(--slate-800-edge), 4px);
@@ -37,21 +38,22 @@
 
   @media (min-width: $bp-tablet) {
     gap: 0.75rem;
-    width: 8.75rem;
-    height: 3.25rem;
+    min-width: 140px;
+    min-height: 52px;
     border-radius: 0.625rem;
     @include preset-4;
   }
 
   &__mark {
-    width: 1rem;
-    height: 1rem;
+    flex: none;
+    width: 16px;
+    height: 16px;
     background-color: var(--slate-300);
     mask: center / contain no-repeat;
 
     @media (min-width: $bp-tablet) {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 20px;
+      height: 20px;
     }
 
     &--x {
@@ -66,7 +68,7 @@
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  gap: 20px;
 }
 
 .cell {
@@ -142,24 +144,24 @@
   justify-self: end;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 40px;
+  height: 40px;
   padding: 0 0 4px; // keep the icon centred above the 4px edge
   border-radius: 0.375rem;
   @include raised(var(--slate-300), var(--slate-300-edge), 4px);
 
   @media (min-width: $bp-tablet) {
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 52px;
+    height: 52px;
     border-radius: 0.625rem;
   }
 
   img {
-    width: 0.9615rem; // 15.4px on mobile
+    width: 15.4px;
     height: auto;
 
     @media (min-width: $bp-tablet) {
-      width: 1.25rem;
+      width: 20px;
     }
   }
 

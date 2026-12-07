@@ -5,5 +5,5 @@
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 1.5rem;
+  padding: 24px; // px: the inset shouldn't grow with text size and squeeze a 320px screen
 }
