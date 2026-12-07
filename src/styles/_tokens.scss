@@ -17,6 +17,9 @@
   --amber-400-edge: #cc8b13;
 
   --font-family: 'Outfit', sans-serif;
+
+  // The board and the scoreboard share one 3-column grid rhythm. px: it mustn't grow with text size.
+  --grid-gap: 20px;
 }
 
 // Breakpoint where the 460px tablet/desktop layout takes over (em scales with the user's font size).
