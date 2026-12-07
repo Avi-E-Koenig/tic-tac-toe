@@ -1,0 +1,88 @@
+@use 'tokens' as *;
+
+// Full-width band across the middle of the screen, as in the design.
+.modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 14.25rem; // 228px
+  margin: auto 0;
+  padding: 2.5rem 1.5rem;
+  border: 0;
+  background-color: var(--slate-800);
+  color: var(--slate-300);
+  text-align: center;
+
+  @media (min-width: $bp-tablet) {
+    min-height: 16.625rem; // 266px
+    padding-block: 2.8125rem;
+  }
+
+  &[open] {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 50%);
+  }
+
+  &__label {
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.0643em;
+    text-transform: uppercase;
+
+    @media (min-width: $bp-tablet) {
+      @include preset-4;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 0 0 1.5rem;
+    @include preset-2;
+    text-transform: uppercase;
+
+    @media (min-width: $bp-tablet) {
+      @include preset-1;
+    }
+
+    &--x {
+      color: var(--teal-400);
+    }
+    &--o {
+      color: var(--amber-400);
+    }
+  }
+
+  &__mark {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: center / contain no-repeat;
+
+    @media (min-width: $bp-tablet) {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    &--x {
+      background-image: url('../../assets/icon-x.svg');
+    }
+    &--o {
+      background-image: url('../../assets/icon-o.svg');
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}

@@ -19,12 +19,19 @@ export type GameState = {
   board: Board;
   /** 1-based; decides who opens the round (X on odd rounds). */
   round: number;
+  scores: Scores;
 };
+
+export type Scores = { x: number; o: number; ties: number };
 
 export type Action =
   | { type: 'pickMark'; mark: Mark }
   | { type: 'startGame'; mode: Mode }
-  | { type: 'play'; index: number };
+  | { type: 'play'; index: number }
+  | { type: 'nextRound' }
+  | { type: 'quit' };
+
+const noScores: Scores = { x: 0, o: 0, ties: 0 };
 
 export const initialState: GameState = {
   screen: 'menu',
@@ -32,6 +39,7 @@ export const initialState: GameState = {
   mode: 'cpu',
   board: emptyBoard(),
   round: 1,
+  scores: noScores,
 };
 
 /** Whose turn it is in the current round. */
@@ -44,11 +52,31 @@ export function reducer(state: GameState, action: Action): GameState {
     case 'pickMark':
       return { ...state, player1Mark: action.mark };
     case 'startGame':
-      return { ...state, screen: 'game', mode: action.mode, board: emptyBoard(), round: 1 };
+      return {
+        ...state,
+        screen: 'game',
+        mode: action.mode,
+        board: emptyBoard(),
+        round: 1,
+        scores: noScores,
+      };
     case 'play': {
       // Ignore clicks on taken cells and after the round has ended.
       if (state.board[action.index] !== null || roundResult(state.board)) return state;
-      return { ...state, board: placeMark(state.board, action.index, turnOf(state)) };
+      const board = placeMark(state.board, action.index, turnOf(state));
+      return { ...state, board, scores: addResult(state.scores, board) };
     }
+    case 'nextRound':
+      return { ...state, board: emptyBoard(), round: state.round + 1 };
+    case 'quit':
+      return { ...state, screen: 'menu' };
   }
+}
+
+/** Count the round once, on the move that ends it. */
+function addResult(scores: Scores, board: Board): Scores {
+  const result = roundResult(board);
+  if (!result) return scores;
+  if (result.kind === 'tie') return { ...scores, ties: scores.ties + 1 };
+  return { ...scores, [result.mark]: scores[result.mark] + 1 };
 }

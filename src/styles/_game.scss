@@ -90,6 +90,36 @@
   &[aria-disabled='true'] {
     cursor: default;
   }
+
+  // Winning line: cell takes the winner's colour, the mark turns dark (starter icon as a mask).
+  &--win {
+    position: relative;
+    background-image: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 8px;
+      background-color: var(--slate-800);
+      mask: center / 2.5rem no-repeat;
+
+      @media (min-width: $bp-tablet) {
+        mask-size: 4rem;
+      }
+    }
+  }
+  &--win.cell--x {
+    @include raised(var(--teal-400), var(--teal-400-edge));
+    &::before {
+      mask-image: url('../../assets/icon-x.svg');
+    }
+  }
+  &--win.cell--o {
+    @include raised(var(--amber-400), var(--amber-400-edge));
+    &::before {
+      mask-image: url('../../assets/icon-o.svg');
+    }
+  }
 }
 
 // Preview the current player's mark as an outline on empty cells (hover and keyboard focus).

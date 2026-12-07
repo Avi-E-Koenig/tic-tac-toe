@@ -1,0 +1,49 @@
+@use 'tokens' as *;
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.score {
+  display: grid;
+  place-content: center;
+  height: 4rem;
+  border-radius: 0.625rem;
+  color: var(--slate-900);
+  text-align: center;
+  text-transform: uppercase;
+
+  @media (min-width: $bp-tablet) {
+    height: 4.5rem;
+    border-radius: 1rem;
+  }
+
+  dt {
+    @include preset-6;
+
+    @media (min-width: $bp-tablet) {
+      @include preset-5;
+    }
+  }
+  dd {
+    margin: 0;
+    @include preset-3;
+
+    @media (min-width: $bp-tablet) {
+      @include preset-2;
+    }
+  }
+
+  &--x {
+    background-color: var(--teal-400);
+  }
+  &--ties {
+    background-color: var(--slate-300);
+  }
+  &--o {
+    background-color: var(--amber-400);
+  }
+}

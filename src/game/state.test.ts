@@ -37,3 +37,37 @@ describe('playing a round', () => {
     expect(reducer(state, { type: 'play', index: 8 })).toBe(state);
   });
 });
+
+describe('ending a round', () => {
+  function playAll(moves: number[]) {
+    let state = reducer(initialState, { type: 'startGame', mode: 'player' });
+    for (const index of moves) state = reducer(state, { type: 'play', index });
+    return state;
+  }
+
+  it('scores a win for the winner', () => {
+    expect(playAll([0, 3, 1, 4, 2]).scores).toEqual({ x: 1, o: 0, ties: 0 });
+  });
+
+  it('scores a tie', () => {
+    // x o x / x o o / o x x
+    expect(playAll([0, 1, 2, 4, 3, 5, 7, 6, 8]).scores).toEqual({ x: 0, o: 0, ties: 1 });
+  });
+
+  it('next round clears the board, keeps scores, and hands the first turn to O', () => {
+    const next = reducer(playAll([0, 3, 1, 4, 2]), { type: 'nextRound' });
+    expect(next.board.every((cell) => cell === null)).toBe(true);
+    expect(next.scores.x).toBe(1);
+    expect(turnOf(next)).toBe('o');
+  });
+
+  it('quit returns to the menu, and a new game resets the scores', () => {
+    const menu = reducer(playAll([0, 3, 1, 4, 2]), { type: 'quit' });
+    expect(menu.screen).toBe('menu');
+    expect(reducer(menu, { type: 'startGame', mode: 'cpu' }).scores).toEqual({
+      x: 0,
+      o: 0,
+      ties: 0,
+    });
+  });
+});

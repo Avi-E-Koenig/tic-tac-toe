@@ -1,6 +1,7 @@
 import { useReducer, useState } from 'react';
 import { Game } from './components/Game';
 import { NewGameMenu } from './components/NewGameMenu';
+import { placeMark, roundResult } from './game/rules';
 import { initialState, reducer, turnOf } from './game/state';
 
 export function App() {
@@ -12,9 +13,10 @@ export function App() {
     if (state.board[index] !== null) return;
     const row = Math.floor(index / 3) + 1;
     const column = (index % 3) + 1;
-    setAnnouncement(
-      `${turn.toUpperCase()} placed at row ${row}, column ${column}. ${turn === 'x' ? 'O' : 'X'}'s turn.`,
-    );
+    const placed = `${turn.toUpperCase()} placed at row ${row}, column ${column}.`;
+    // When the move ends the round, the result dialog announces the outcome itself.
+    const endsRound = roundResult(placeMark(state.board, index, turn)) !== null;
+    setAnnouncement(endsRound ? placed : `${placed} ${turn === 'x' ? 'O' : 'X'}'s turn.`);
     dispatch({ type: 'play', index });
   }
 
@@ -28,7 +30,16 @@ export function App() {
           onStart={(mode) => dispatch({ type: 'startGame', mode })}
         />
       ) : (
-        <Game board={state.board} turn={turn} announcement={announcement} onPlay={play} />
+        <Game
+          state={state}
+          announcement={announcement}
+          onPlay={play}
+          onQuit={() => dispatch({ type: 'quit' })}
+          onNextRound={() => {
+            setAnnouncement('');
+            dispatch({ type: 'nextRound' });
+          }}
+        />
       )}
     </main>
   );
