@@ -1,112 +1,142 @@
-# Frontend Mentor - Tic Tac Toe
+# Frontend Mentor - Tic Tac Toe solution
 
-![Design preview for the Tic Tac Toe coding challenge](./preview.jpg)
+This is a solution to the [Tic Tac Toe challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/tic-tac-toe-game-Re7ZF_E2v). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [How the code is organised](#how-the-code-is-organised)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [Accessibility trade-offs](#accessibility-trade-offs)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Accessibility checks](#accessibility-checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A Tic Tac Toe game for one player against an unbeatable CPU or for two players on one device, with a running score, a restart confirmation, and the game saved across refreshes. Built as the last project of Frontend Mentor's Introduction to web accessibility path and reviewed against WCAG 2.2 AA; it is fully playable with a keyboard and announces every move to screen readers.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this Tic Tac Toe game and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the game depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Play the game either solo vs the computer or multiplayer against another person
-- **Bonus 1**: Save the game state in the browser so that it’s preserved if the player refreshes their browser
-- **Bonus 2**: Instead of having the computer randomly make its moves, try making it clever so it’s proactive in blocking your moves and trying to win
+- **Bonus 1**: Save the game state in the browser so that it's preserved if the player refreshes their browser
+- **Bonus 2**: Instead of having the computer randomly make its moves, make it clever so it's proactive in blocking your moves and trying to win
 
-### Expected behaviour
+### Screenshot
 
-- You can choose to make the default screen either the new game menu or the solo player game board. Note that we're using the solo player game board for the design screenshot, so if you choose the new game menu it won't match up in the design comparison slider. This isn't a big deal, but is something worth considering.
-- On the new game screen, whichever mark isn't selected for the first player is automatically assigned to the second player when the game is started.
-- The first turn of the first round is always played by whoever is playing as X. For every following round, the first turn alternates between O and X.
-- After a round, if the player chooses to quit the game, they should be taken back to the new game menu.
-- If the restart icon in the top right is clicked, the "Restart game?" modal should show and allow the player to reset the game or cancel and continue to play.
+![The game at 1440px against the CPU: the header with the logo, an "X turn" indicator and the restart button; a 3x3 board with X and O marks and an outlined X previewing the move under the pointer; and the X (You), Ties and O (CPU) scores](./screenshots/desktop-game.jpg)
 
-### Want some support on the challenge?
+![The end of a two-player round at 1440px: the winning top row is highlighted in teal behind a dimmed board, and a full-width band reads "Player 2 wins!" (player 1 picked O), "X takes the round", with Quit and Next round buttons](./screenshots/desktop-result.jpg)
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+<img src="./screenshots/mobile-menu.jpg" alt="The new game menu on a 375px phone: the logo, a card asking to pick player 1's mark with O selected, the reminder that X goes first, and the New game (vs CPU) and New game (vs player) buttons." width="375">
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/tic-tac-toe](https://github.com/Avi-E-Koenig/tic-tac-toe)
+- Live Site URL: [avi-e-koenig.github.io/tic-tac-toe](https://avi-e-koenig.github.io/tic-tac-toe/)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+Colours, type, spacing, corner radii and the "raised" bottom edges come from the Figma file. The build was compared with the Figma frames at 375px and 1440px for the menu, the game, the result and the restart dialogs.
 
-## Using AI coding assistants
+### Built with
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- React 19 and TypeScript (strict), bundled with Vite
+- Sass modules: design tokens, text presets and a `raised` mixin for the darker bottom edge
+- Native `<dialog>` with `showModal()` for the result and restart dialogs
+- Vitest for the game logic (40 tests), run in the deploy workflow before every build
+- Outfit, self-hosted from `@fontsource/outfit` (weights 500 and 700)
+- GitHub Actions to test, type-check, build and deploy to GitHub Pages
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Running it locally
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run dev       # Vite dev server
+npm test          # Vitest
+npm run build     # tsc type-check (tsconfig.json), then vite build into dist/
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+TypeScript is configured in [`tsconfig.json`](./tsconfig.json) at the repository root; `npm run build` runs `tsc -p tsconfig.json` before bundling, so a type error fails the build and the deploy.
 
-## Building your project
+### How the code is organised
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- [`src/game/`](./src/game/) holds all the rules as pure TypeScript with no React: [`rules.ts`](./src/game/rules.ts) (board, turns, win and tie), [`state.ts`](./src/game/state.ts) (the app as one reducer), [`cpu.ts`](./src/game/cpu.ts) (minimax), [`announce.ts`](./src/game/announce.ts) (screen reader text) and [`storage.ts`](./src/game/storage.ts) (save and resume). Each has its own test file.
+- [`src/components/`](./src/components/) only renders state and dispatches actions. [`App.tsx`](./src/App.tsx) runs the reducer, saves it, and schedules the CPU's move.
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the design files in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Decisions the design left open
 
-## Deploying your project
+- **The menu is the first screen.** The brief allows the solo board instead, which would match the comparison screenshot; starting a game you never set up felt wrong.
+- **The CPU can't be beaten.** It searches the whole game tree (minimax) and prefers the centre, then corners, then edges among equally good moves. A test plays out every possible reply, with the CPU on either mark, and checks it never loses.
+- **The CPU waits 600 ms** so its move shows as a separate step. Meanwhile the board ignores clicks, drops the hover preview, and marks its cells `aria-disabled`. It doesn't move while the restart dialog is open.
+- **"Yes, restart" clears the board and keeps the scores** and the round's first player. Quit after a round goes back to the menu; a new game resets the scores.
+- **The whole game is saved**: screen, marks, mode, board, round, scores and an open restart dialog. A saved game is checked field by field on load, so a corrupt or old save falls back to the defaults instead of breaking the page.
+- **The result dialog can't be dismissed with Esc**, because the game can't go on without a choice; focus starts on Next round. Esc on the restart dialog means "No, cancel", and focus starts on Cancel, the safe answer.
+- **Added: a focus ring** (light outline with a gap) on every control, and the outline preview of the current mark on keyboard focus as well as on hover.
+- **Added: a hidden "Tic Tac Toe" `<h1>`** and a status line that announces moves, e.g. "CPU placed X at row 2, column 2. Your turn."
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Accessibility trade-offs
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **An empty cell is only 1.17:1 against the page** (slate-800 on slate-900), below the 3:1 that WCAG 1.4.11 Non-text Contrast asks for the edge of a control. The cells are kept as designed: their position in the grid and their darker bottom edge show where they are, each is a button named by its row and column, and the focus ring is high contrast. All text in the design passes 1.4.3 (the lowest pair is 5.82:1).
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### What tripped me up
 
-## Create a custom `README.md`
+**Native `<dialog>` focuses the first button, not the main one.** `showModal()` puts focus on Quit, so Enter after a win quit the game. React's `autoFocus` doesn't help, because it runs when the component mounts and the dialog opens later. The fix is a `data-autofocus` marker that the modal focuses right after `showModal()`.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+**200% text overflowed a 320px screen.** With a 32px default font, the header's rem-sized turn pill and restart button and the "takes the round" title added up to 72px too wide. The page inset, the gaps and the boxes around fixed-size icons are px now, so only the text grows, and the dialog title and buttons wrap.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**"Is it the CPU's turn?" needs more than whose turn it is.** The CPU also mustn't move on the menu, after the round is over, or behind the "Restart game?" dialog, and a refresh mid-turn must still let it move. All of that is one tested function, `isCpuTurn`; the component only starts a timer when it turns true, and cancels it when the state changes first.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### What I learned
 
-## Submitting your solution
+**One reducer made every rule testable without a browser.** Every state change is an action, so the brief's rules are plain unit tests:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+```ts
+it('next round clears the board, keeps scores, and hands the first turn to O', () => {
+  const next = reducer(playAll([0, 3, 1, 4, 2]), { type: 'nextRound' });
+  expect(next.board.every((cell) => cell === null)).toBe(true);
+  expect(next.scores.x).toBe(1);
+  expect(turnOf(next)).toBe('o');
+});
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+**Deriving the announcement from state beats building it in click handlers.** Once the reducer records the last move, human and CPU moves are announced the same way, and the wording has its own tests.
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+**The starter's SVG icons work as CSS masks.** The X and O icons come in teal and amber; as `mask-image` they take any colour, which covers the menu toggle and the dark marks on a winning line without editing the assets.
 
-## Sharing your solution
+### Accessibility checks
 
-There are multiple places you can share your solution:
+- Keyboard and mouse, scripted, in Chromium, Firefox and WebKit: picking a mark with the arrow keys, playing with Enter and Space, the result dialog (focus, Esc, Next round, Quit), the restart dialog (Esc returns focus to the restart button), a full game against the CPU, and resuming after a reload.
+- axe-core (WCAG 2.2 A/AA and best practices) on the menu, the game, a finished round and the restart dialog: no violations.
+- A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text, on the menu and the game: no overflow.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Continued development
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
+- Offer an easier CPU level: an unbeatable opponent is a good bonus but not much fun for long.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### AI Collaboration
 
-## Got feedback for us?
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+- I chose the stack (React, TypeScript and Sass), the menu as the first screen, the unbeatable CPU, saving the full game, and keeping scores on restart. Claude imported the Figma file, read the values from it, and drafted the components, styles, game logic, tests and this README.
+- Scripted checks compared the build with the Figma frames, played the game by keyboard in three browser engines, ran axe-core in each state, and swept screen sizes, zoom and text size.
 
-**Have fun building!** 🚀
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
