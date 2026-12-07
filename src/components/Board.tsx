@@ -5,6 +5,7 @@ type Props = {
   turn: Mark;
   /** Cells of the winning line, highlighted in the winner's colour. */
   winningLine: readonly number[];
+  locked: boolean;
   onPlay: (index: number) => void;
 };
 
@@ -13,10 +14,10 @@ function cellLabel(index: number, cell: Mark | null): string {
   return `${position}, ${cell ? cell.toUpperCase() : 'empty'}`;
 }
 
-export function Board({ board, turn, winningLine, onPlay }: Props) {
+export function Board({ board, turn, winningLine, locked, onPlay }: Props) {
   return (
     // data-turn drives the hover preview (outline of the current mark) in CSS.
-    <div className="board" data-turn={turn}>
+    <div className="board" data-turn={turn} data-locked={locked || undefined}>
       {board.map((cell, index) => (
         <button
           key={index}
@@ -26,7 +27,7 @@ export function Board({ board, turn, winningLine, onPlay }: Props) {
           }`}
           aria-label={cellLabel(index, cell)}
           // Filled cells stay focusable so the whole board can be read; the reducer ignores them.
-          aria-disabled={cell !== null}
+          aria-disabled={cell !== null || locked}
           onClick={() => onPlay(index)}
         />
       ))}

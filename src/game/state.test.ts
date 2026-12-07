@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initialState, reducer, turnOf } from './state';
+import { initialState, isCpuTurn, reducer, turnOf } from './state';
 
 describe('menu', () => {
   it('starts on the menu', () => {
@@ -92,5 +92,30 @@ describe('restart', () => {
     expect(restarted.scores).toEqual({ x: 2, o: 1, ties: 3 });
     expect(restarted.round).toBe(midRound.round);
     expect(restarted.confirmingRestart).toBe(false);
+  });
+});
+
+describe('against the CPU', () => {
+  // Player 1 picks O, so the CPU is X and opens round 1.
+  const vsCpu = reducer(reducer(initialState, { type: 'pickMark', mark: 'o' }), {
+    type: 'startGame',
+    mode: 'cpu',
+  });
+
+  it('waits for the CPU when it is its turn', () => {
+    expect(isCpuTurn(vsCpu)).toBe(true);
+    expect(reducer(vsCpu, { type: 'play', index: 0 })).toBe(vsCpu);
+  });
+
+  it('lets the CPU move, then hands the turn back', () => {
+    const afterCpu = reducer(vsCpu, { type: 'cpuPlay' });
+    expect(afterCpu.board.filter(Boolean)).toEqual(['x']);
+    expect(isCpuTurn(afterCpu)).toBe(false);
+    expect(reducer(afterCpu, { type: 'cpuPlay' })).toBe(afterCpu);
+  });
+
+  it('does not move while the restart dialog is open', () => {
+    const asking = reducer(vsCpu, { type: 'askRestart' });
+    expect(isCpuTurn(asking)).toBe(false);
   });
 });

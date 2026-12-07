@@ -10,6 +10,8 @@ import { Scoreboard } from './Scoreboard';
 type Props = {
   state: GameState;
   announcement: string;
+  /** While the CPU is thinking, the board doesn't accept moves. */
+  cpuToMove: boolean;
   onPlay: (index: number) => void;
   onQuit: () => void;
   onNextRound: () => void;
@@ -21,6 +23,7 @@ type Props = {
 export function Game({
   state,
   announcement,
+  cpuToMove,
   onPlay,
   onQuit,
   onNextRound,
@@ -54,6 +57,7 @@ export function Game({
         board={state.board}
         turn={turn}
         winningLine={result?.kind === 'win' ? result.line : []}
+        locked={cpuToMove}
         onPlay={onPlay}
       />
 

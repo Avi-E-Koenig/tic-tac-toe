@@ -8,6 +8,7 @@ import {
   placeMark,
   roundResult,
 } from './rules';
+import { bestMove } from './cpu';
 
 export type Mode = 'cpu' | 'player';
 
@@ -32,6 +33,7 @@ export type Action =
   | { type: 'pickMark'; mark: Mark }
   | { type: 'startGame'; mode: Mode }
   | { type: 'play'; index: number }
+  | { type: 'cpuPlay' }
   | { type: 'nextRound' }
   | { type: 'quit' }
   | { type: 'askRestart' }
@@ -50,6 +52,17 @@ export const initialState: GameState = {
   confirmingRestart: false,
   lastMove: null,
 };
+
+/** True when the computer should move now (vs-CPU game, its turn, round still on, no dialog). */
+export function isCpuTurn(state: GameState): boolean {
+  return (
+    state.screen === 'game' &&
+    state.mode === 'cpu' &&
+    !state.confirmingRestart &&
+    roundResult(state.board) === null &&
+    turnOf(state) !== state.player1Mark
+  );
+}
 
 /** Whose turn it is in the current round. */
 export function turnOf(state: GameState): Mark {
@@ -71,9 +84,13 @@ export function reducer(state: GameState, action: Action): GameState {
         lastMove: null,
       };
     case 'play':
-      // Ignore clicks on taken cells and after the round has ended.
-      if (state.board[action.index] !== null || roundResult(state.board)) return state;
+      // Ignore taken cells, finished rounds, and clicks while the CPU is to move.
+      if (state.board[action.index] !== null || roundResult(state.board) || isCpuTurn(state)) {
+        return state;
+      }
       return move(state, action.index);
+    case 'cpuPlay':
+      return isCpuTurn(state) ? move(state, bestMove(state.board, turnOf(state))) : state;
     case 'nextRound':
       return { ...state, board: emptyBoard(), round: state.round + 1, lastMove: null };
     case 'quit':

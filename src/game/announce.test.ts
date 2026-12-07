@@ -13,4 +13,11 @@ describe('announcement', () => {
     state = reducer(state, { type: 'play', index: 5 });
     expect(announcement(state)).toBe('X placed at row 2, column 3. O’s turn.');
   });
+
+  it('speaks of "you" and the CPU in a CPU game', () => {
+    let state = reducer(initialState, { type: 'pickMark', mark: 'o' });
+    state = reducer(state, { type: 'startGame', mode: 'cpu' });
+    state = reducer(state, { type: 'cpuPlay' });
+    expect(announcement(state)).toBe('CPU placed X at row 2, column 2. Your turn.');
+  });
 });

@@ -124,17 +124,17 @@
 
 // Preview the current player's mark as an outline on empty cells (hover and keyboard focus).
 @media (hover: hover) {
-  .board[data-turn='x'] .cell--empty:hover {
+  .board[data-turn='x']:not([data-locked]) .cell--empty:hover {
     background-image: url('../../assets/icon-x-outline.svg');
   }
-  .board[data-turn='o'] .cell--empty:hover {
+  .board[data-turn='o']:not([data-locked]) .cell--empty:hover {
     background-image: url('../../assets/icon-o-outline.svg');
   }
 }
-.board[data-turn='x'] .cell--empty:focus-visible {
+.board[data-turn='x']:not([data-locked]) .cell--empty:focus-visible {
   background-image: url('../../assets/icon-x-outline.svg');
 }
-.board[data-turn='o'] .cell--empty:focus-visible {
+.board[data-turn='o']:not([data-locked]) .cell--empty:focus-visible {
   background-image: url('../../assets/icon-o-outline.svg');
 }
 
