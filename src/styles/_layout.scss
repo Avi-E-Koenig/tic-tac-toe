@@ -1,0 +1,9 @@
+@use 'tokens' as *;
+
+// Every screen is a 327px (mobile) / 460px column, centred in the viewport.
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}

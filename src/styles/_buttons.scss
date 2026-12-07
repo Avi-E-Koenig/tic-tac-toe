@@ -1,0 +1,49 @@
+@use 'tokens' as *;
+
+.button {
+  border-radius: 0.625rem;
+  @include preset-4;
+  text-transform: uppercase;
+  color: var(--slate-900);
+  padding: 0.9375rem 1rem 1.0625rem; // 4px edge sits inside the bottom padding
+
+  &--large {
+    width: 100%;
+    min-height: 3.5rem;
+    padding-block: 1rem 1.5rem; // 8px edge
+    border-radius: 0.9375rem;
+
+    @media (min-width: $bp-tablet) {
+      min-height: 4.1875rem;
+      @include preset-3;
+    }
+  }
+
+  &--amber {
+    @include raised(var(--amber-400), var(--amber-400-edge), 4px);
+  }
+  &--teal {
+    @include raised(var(--teal-400), var(--teal-400-edge), 4px);
+  }
+  &--silver {
+    @include raised(var(--slate-300), var(--slate-300-edge), 4px);
+  }
+  &--large.button--amber {
+    @include raised(var(--amber-400), var(--amber-400-edge));
+  }
+  &--large.button--teal {
+    @include raised(var(--teal-400), var(--teal-400-edge));
+  }
+
+  @media (hover: hover) {
+    &--amber:hover {
+      background-color: var(--amber-300);
+    }
+    &--teal:hover {
+      background-color: var(--teal-300);
+    }
+    &--silver:hover {
+      background-color: var(--slate-100);
+    }
+  }
+}

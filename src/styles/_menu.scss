@@ -1,0 +1,115 @@
+@use 'tokens' as *;
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(100%, 20.4375rem); // 327px
+
+  @media (min-width: $bp-tablet) {
+    gap: 2.5rem;
+    width: 28.75rem; // 460px
+  }
+
+  &__picker {
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem 1.5rem 2rem; // 8px edge inside the bottom padding
+    border: 0;
+    border-radius: 0.9375rem;
+    @include raised(var(--slate-800), var(--slate-800-edge));
+    text-align: center;
+
+    @media (min-width: $bp-tablet) {
+      padding: 1.25rem 1.5rem 1.8125rem;
+    }
+  }
+
+  // A legend can't be a flex item; float + full width lets it lay out like a block heading.
+  &__title {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 1.5rem;
+    @include preset-4;
+    text-transform: uppercase;
+
+    + * {
+      clear: both;
+    }
+  }
+
+  &__hint {
+    margin: 1rem 0 0;
+    @include preset-5;
+    text-transform: uppercase;
+
+    @media (min-width: $bp-tablet) {
+      margin-top: 1.5rem;
+    }
+  }
+
+  &__modes {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+
+    @media (min-width: $bp-tablet) {
+      gap: 1.25rem;
+    }
+  }
+}
+
+.mark-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.5625rem 0.5rem; // 72px tall track on mobile
+  border-radius: 0.625rem;
+  background-color: var(--slate-900);
+
+  @media (min-width: $bp-tablet) {
+    padding: 0.5rem;
+  }
+
+  &__option {
+    display: grid;
+    place-items: center;
+    height: 3.375rem; // 54px
+    border-radius: 0.625rem;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--slate-850);
+      }
+    }
+
+    &:has(:checked) {
+      background-color: var(--slate-300);
+    }
+
+    // The radio itself is hidden, so its focus ring goes on the label.
+    &:has(:focus-visible) {
+      outline: 3px solid var(--slate-100);
+      outline-offset: 2px;
+    }
+  }
+
+  // Starter icons used as masks so the mark can take the toggle's colours.
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--slate-300);
+    mask: center / contain no-repeat;
+  }
+  &__option--x &__icon {
+    mask-image: url('../../assets/icon-x.svg');
+  }
+  &__option--o &__icon {
+    mask-image: url('../../assets/icon-o.svg');
+  }
+  &__option:has(:checked) &__icon {
+    background-color: var(--slate-900);
+  }
+}
