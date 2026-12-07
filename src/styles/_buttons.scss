@@ -15,6 +15,7 @@
 
     @media (min-width: $bp-tablet) {
       min-height: 4.1875rem;
+      border-radius: 1rem;
       @include preset-3;
     }
   }
