@@ -19,6 +19,17 @@ function nextTurn(state: GameState): string {
   return `${mark.toUpperCase()}’s turn.`;
 }
 
+/** Same order and names as the scoreboard: "Score: X (you) 1, ties 0, O (CPU) 0." */
+function scoreLine(state: GameState): string {
+  const name = (mark: Mark) => {
+    const isPlayer1 = mark === state.player1Mark;
+    const owner = state.mode === 'cpu' ? (isPlayer1 ? 'you' : 'CPU') : isPlayer1 ? 'P1' : 'P2';
+    return `${mark.toUpperCase()} (${owner})`;
+  };
+  const { x, o, ties } = state.scores;
+  return `Score: ${name('x')} ${x}, ties ${ties}, ${name('o')} ${o}.`;
+}
+
 export function announcement(state: GameState): string {
   if (state.screen !== 'game') return '';
   if (state.lastMove === null) {
@@ -26,6 +37,9 @@ export function announcement(state: GameState): string {
   }
   const mark = state.board[state.lastMove] as Mark;
   const placed = `${placedBy(mark, state)} at ${position(state.lastMove)}.`;
-  // When the move ends the round, the result dialog announces the outcome itself.
-  return roundResult(state.board) ? placed : `${placed} ${nextTurn(state)}`;
+  // When the move ends the round, the result dialog announces the outcome; the status adds
+  // the new score, which the scoreboard updates silently.
+  return roundResult(state.board)
+    ? `${placed} ${scoreLine(state)}`
+    : `${placed} ${nextTurn(state)}`;
 }

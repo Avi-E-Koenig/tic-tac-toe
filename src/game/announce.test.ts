@@ -20,4 +20,12 @@ describe('announcement', () => {
     state = reducer(state, { type: 'cpuPlay' });
     expect(announcement(state)).toBe('CPU placed X at row 2, column 2. Your turn.');
   });
+
+  it('adds the updated score when a move ends the round', () => {
+    let state = reducer(initialState, { type: 'startGame', mode: 'player' });
+    for (const index of [0, 3, 1, 4, 2]) state = reducer(state, { type: 'play', index });
+    expect(announcement(state)).toBe(
+      'X placed at row 1, column 3. Score: X (P2) 1, ties 0, O (P1) 0.',
+    );
+  });
 });
