@@ -17,7 +17,14 @@ function cellLabel(index: number, cell: Mark | null): string {
 export function Board({ board, turn, winningLine, locked, onPlay }: Props) {
   return (
     // data-turn drives the hover preview (outline of the current mark) in CSS.
-    <div className="board" data-turn={turn} data-locked={locked || undefined}>
+    // The named group tells screen readers they've entered the board when focus moves into it.
+    <div
+      className="board"
+      role="group"
+      aria-label="Board"
+      data-turn={turn}
+      data-locked={locked || undefined}
+    >
       {board.map((cell, index) => (
         <button
           key={index}
